@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerifiedPro — Login</title>
+  <style>
+    :root{
+      --teal:#00897B;
+      --teal-bright:#4DB6AC;
+      --dark-teal:#004D40;
+      --dark-teal-hover:#00352b;
+      --white:#ffffff;
+      --text-soft:rgba(255,255,255,0.8);
+      --text-faint:rgba(255,255,255,0.6);
+      --text-footer:rgba(255,255,255,0.4);
+      --overlay:rgba(0,105,95,0.45);
+      --card-bg:rgba(15,70,65,0.18);
+      --card-border:rgba(255,255,255,0.22);
+      --input-bg:rgba(255,255,255,0.92);
+      --shadow:0 32px 64px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+      --focus-ring:0 0 0 3px rgba(0,137,123,0.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      min-height:100vh;
+      position:relative;
+      overflow:hidden;
+      background:url('fix.jpg') center / cover no-repeat;
+      color:var(--white);
+    }
+
+    body::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:var(--overlay);
+      z-index:0;
+    }
+
+    .bg-decor{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .blob,
+    .arc,
+    .dot{
+      position:absolute;
+      pointer-events:none;
+    }
+
+    .blob{
+      background:rgba(0,137,123,0.35);
+      filter:blur(2px);
+      border-radius:60% 40% 55% 45%;
+    }
+    .blob.one{
+      width:280px;
+      height:280px;
+      top:-60px;
+      left:-70px;
+      transform:rotate(-18deg);
+    }
+    .blob.two{
+      width:200px;
+      height:200px;
+      right:-45px;
+      bottom:-35px;
+      transform:rotate(22deg);
+    }
+
+    .arc{
+      border:3px solid rgba(0,200,180,0.3);
+      border-radius:50%;
+      background:transparent;
+    }
+    .arc.one{
+      width:180px;
+      height:180px;
+      top:48px;
+      right:72px;
+      border-left-color:transparent;
+      border-bottom-color:transparent;
+      transform:rotate(18deg);
+    }
+    .arc.two{
+      width:120px;
+      height:120px;
+      left:88px;
+      bottom:92px;
+      border-top-color:transparent;
+      border-right-color:transparent;
+      transform:rotate(-24deg);
+    }
+
+    .dots{
+      position:absolute;
+      right:110px;
+      top:46%;
+      width:70px;
+      height:70px;
+    }
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:rgba(0,200,180,0.5);
+      box-shadow:0 0 12px rgba(0,200,180,0.18);
+    }
+    .dot.d1{top:0;left:22px}
+    .dot.d2{top:18px;left:48px}
+    .dot.d3{top:30px;left:8px}
+    .dot.d4{top:44px;left:34px}
+    .dot.d5{top:60px;left:56px}
+
+    .login-card{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:440px;
+      max-width:92vw;
+      z-index:10;
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:22px;
+      padding:48px 40px 36px;
+      backdrop-filter:blur(12px) saturate(130%);
+      -webkit-backdrop-filter:blur(12px) saturate(130%);
+      box-shadow:var(--shadow);
+    }
+
+    .logo-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:28px;
+    }
+
+    .logo-row svg{
+      width:20px;
+      height:20px;
+      flex:0 0 20px;
+      stroke:var(--white);
+      fill:none;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .logo-text{
+      font-size:1.1rem;
+      font-weight:800;
+      letter-spacing:-0.01em;
+      color:var(--white);
+    }
+
+    h1{
+      margin:0 0 24px;
+      font-size:2rem;
+      font-weight:800;
+      line-height:1.2;
+      color:var(--white);
+      text-align:left;
+    }
+
+    .field{
+      margin-bottom:16px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-size:0.88rem;
+      font-weight:600;
+      color:var(--white);
+    }
+
+    .input-wrap{
+      position:relative;
+    }
+
+    input{
+      width:100%;
+      height:50px;
+      border:none;
+      border-radius:10px;
+      background:var(--input-bg);
+      padding:0 16px;
+      font-size:0.95rem;
+      color:#1a1a1a;
+      outline:none;
+      transition:box-shadow .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    input::placeholder{
+      color:#6e6e6e;
+    }
+
+    input:focus{
+      box-shadow:var(--focus-ring);
+      background:#ffffff;
+    }
+
+    .password-input{
+      padding-right:50px;
+    }
+
+    .toggle-btn{
+      position:absolute;
+      right:14px;
+      top:50%;
+      transform:translateY(-50%);
+      border:none;
+      background:transparent;
+      color:#555;
+      padding:0;
+      width:22px;
+      height:22px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .toggle-btn svg{
+      width:18px;
+      height:18px;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .forgot-password{
+      display:inline-block;
+      text-align:right;
+      color:var(--teal-bright);
+      font-size:0.88rem;
+      font-weight:600;
+      margin-top:0;
+      margin-bottom:0;
+      text-decoration:none;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
+    .forgot-password:hover{
+      text-decoration:underline;
+    }
+
+    .remember-forgot-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:nowrap;
+      margin-top:8px;
+      margin-bottom:22px;
+    }
+
+    .remember-me-label{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      cursor:pointer;
+      font-size:0.88rem;
+      font-weight:600;
+      color:var(--white);
+      user-select:none;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
+    .remember-me-label span{
+      display:inline-block;
+      white-space:nowrap;
+    }
+
+    .remember-me-label input[type="checkbox"]{
+      width:17px;
+      height:17px;
+      border-radius:4px;
+      border:2px solid rgba(255,255,255,0.5);
+      background:rgba(255,255,255,0.15);
+      accent-color:var(--teal-bright);
+      cursor:pointer;
+      padding:0;
+    }
+
+    .sign-in-btn{
+      width:100%;
+      height:52px;
+      border:none;
+      border-radius:10px;
+      background:var(--dark-teal);
+      color:var(--white);
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
+      margin-bottom:22px;
+    }
+
+    .sign-in-btn:hover{
+      background:var(--dark-teal-hover);
+      transform:translateY(-1px);
+      box-shadow:0 10px 22px rgba(0,0,0,0.22);
+    }
+
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      color:rgba(255,255,255,0.6);
+      font-size:0.85rem;
+    }
+
+    .divider::before,
+    .divider::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:rgba(255,255,255,0.2);
+    }
+
+    .google-btn{
+      width:100%;
+      height:50px;
+      border:none;
+      border-radius:999px;
+      background:#ffffff;
+      color:#1a1a1a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-size:0.95rem;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 2px 8px rgba(0,0,0,0.15);
+      transition:box-shadow .2s ease, transform .2s ease;
+      margin-bottom:24px;
+    }
+
+    .google-btn:hover{
+      box-shadow:0 4px 16px rgba(0,0,0,0.2);
+      transform:translateY(-1px);
+    }
+
+    .google-icon{
+      width:20px;
+      height:20px;
+      display:block;
+      flex:0 0 20px;
+    }
+
+    .register{
+      margin:0 0 20px;
+      text-align:center;
+      color:rgba(255,255,255,0.8);
+      font-size:0.9rem;
+      line-height:1.6;
+    }
+
+    .register strong{
+      color:var(--white);
+      font-weight:700;
+    }
+
+    .copyright{
+      text-align:center;
+      color:rgba(255,255,255,0.45);
+      font-size:0.78rem;
+      line-height:1.5;
+    }
+
+
+
+    .vp-page-transition-overlay{
+      position:fixed;
+      inset:0;
+      z-index:2147483000;
+      pointer-events:none;
+      background:#ffffff;
+      opacity:1;
+      transition:opacity 280ms ease;
+    }
+
+    body.vp-page-ready .vp-page-transition-overlay{
+      opacity:0;
+    }
+
+    body.vp-page-leaving .vp-page-transition-overlay{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .register a:hover strong{
+      text-decoration:underline;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .vp-page-transition-overlay{
+        transition:none;
+      }
+    }
+
+    @media (max-width: 480px){
+      body{
+        overflow:auto;
+      }
+
+      .login-card{
+        width:92vw;
+        padding:32px 24px;
+      }
+
+      .blob.one{
+        width:190px;
+        height:190px;
+        top:-50px;
+        left:-55px;
+      }
+
+      .blob.two{
+        width:150px;
+        height:150px;
+        right:-30px;
+        bottom:-20px;
+      }
+
+      .arc.one{
+        width:120px;
+        height:120px;
+        right:24px;
+        top:64px;
+      }
+
+      .arc.two{
+        width:84px;
+        height:84px;
+        left:28px;
+        bottom:70px;
+      }
+
+      .dots{
+        right:24px;
+        top:43%;
+        transform:scale(.9);
+      }
+
+      h1{
+        font-size:1.8rem;
+      }
+    }
+    .shape{ display:block; }
+    .scene{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .login-page,
+    .login-main{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .login-shell{
+      width:min(430px, 90%);
+      position:relative;
+      animation:loginCardIn .4s ease-out both;
+      z-index:2;
+    }
+
+    @keyframes loginCardIn{
+      from{ opacity:0; transform:translateY(20px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .login-card{
+      position:relative;
+      z-index:2;
+    }
+
+    .login-brand-top{
+      min-height:24px;
+    }
+
+    .forgot-link{
+      width:auto;
+      display:inline-block;
+      margin-left:auto;
+      text-align:right;
+      color:rgba(224,255,248,0.82);
+      flex:0 0 auto;
+      white-space:nowrap;
+    }
+
+    .password-strength{
+      width:100%;
+      height:6px;
+      margin-top:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.14);
+      overflow:hidden;
+    }
+
+    .password-strength__bar{
+      width:0;
+      height:100%;
+      border-radius:inherit;
+      transition:width .22s ease, background-color .22s ease;
+    }
+
+    .password-strength__bar.is-weak{
+      width:33%;
+      background:#ef4444;
+    }
+
+    .password-strength__bar.is-fair{
+      width:66%;
+      background:#f59e0b;
+    }
+
+    .password-strength__bar.is-strong{
+      width:100%;
+      background:#22c55e;
+    }
+
+
+    .top-right-notice-stack{
+      position:fixed;
+      top:20px;
+      right:20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      z-index:9999;
+      pointer-events:none;
+    }
+
+    .top-right-notice{
+      min-width:280px;
+      max-width:min(360px, calc(100vw - 40px));
+      border-radius:14px;
+      background:rgba(255,255,255,0.96);
+      color:#10211f;
+      box-shadow:0 24px 50px rgba(0,0,0,0.22);
+      border:1px solid rgba(13,148,136,0.10);
+      border-left:4px solid #0d9488;
+      padding:14px 16px;
+      opacity:0;
+      transform:translateX(120%);
+      transition:opacity .3s ease, transform .3s ease;
+    }
+
+    .top-right-notice.show{
+      opacity:1;
+      transform:translateX(0);
+    }
+
+    .top-right-notice-title{
+      margin:0 0 4px;
+      font-size:0.94rem;
+      font-weight:800;
+      color:#0f172a;
+    }
+
+    .top-right-notice-text{
+      margin:0;
+      font-size:0.84rem;
+      line-height:1.5;
+      color:#475569;
+    }
+
+    .vp-forgot-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(2, 8, 23, 0.48);
+      backdrop-filter:blur(8px);
+      -webkit-backdrop-filter:blur(8px);
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .25s ease, visibility .25s ease;
+      z-index:9997;
+    }
+
+    .vp-forgot-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .vp-forgot-popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      width:min(460px, calc(100vw - 32px));
+      border-radius:22px;
+      background:rgba(255,255,255,0.98);
+      color:#10211f;
+      box-shadow:0 28px 80px rgba(0,0,0,0.30);
+      border:1px solid rgba(13,148,136,0.14);
+      z-index:9998;
+      opacity:0;
+      visibility:hidden;
+      transform:translate(-50%, calc(-50% + 22px)) scale(.97);
+      transition:opacity .28s ease, transform .28s ease, visibility .28s ease;
+      overflow:hidden;
+    }
+
+    .vp-forgot-popup.show{
+      opacity:1;
+      visibility:visible;
+      transform:translate(-50%, -50%) scale(1);
+    }
+
+    .vp-forgot-shell{
+      padding:22px 22px 20px;
+      background:
+        radial-gradient(circle at top right, rgba(20,184,166,0.12), transparent 34%),
+        linear-gradient(180deg, rgba(240,253,250,0.9), rgba(255,255,255,0.98) 44%);
+    }
+
+    .vp-forgot-header{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      margin-bottom:16px;
+    }
+
+    .vp-forgot-icon{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, rgba(20,184,166,0.18), rgba(13,148,136,0.12));
+      color:#0d9488;
+      font-size:1.2rem;
+      box-shadow:inset 0 0 0 1px rgba(13,148,136,0.10);
+      flex:0 0 46px;
+    }
+
+    .vp-forgot-header-copy{
+      flex:1;
+      min-width:0;
+    }
+
+    .vp-forgot-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin:0 0 6px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(20,184,166,0.10);
+      color:#0f766e;
+      font-size:0.7rem;
+      font-weight:800;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+
+    .vp-forgot-header h3{
+      margin:0;
+      font-size:1.18rem;
+      font-weight:800;
+      color:#0f172a;
+      line-height:1.2;
+    }
+
+    .vp-forgot-close{
+      width:36px;
+      height:36px;
+      border:none;
+      border-radius:10px;
+      background:rgba(15,23,42,0.04);
+      color:#64748b;
+      font-size:1.25rem;
+      line-height:1;
+      cursor:pointer;
+      transition:background .2s ease, color .2s ease, transform .2s ease;
+      flex:0 0 36px;
+    }
+
+    .vp-forgot-close:hover{
+      background:rgba(15,23,42,0.08);
+      color:#0f172a;
+      transform:translateY(-1px);
+    }
+
+    .vp-forgot-desc{
+      margin:0 0 16px;
+      color:#475569;
+      font-size:0.92rem;
+      line-height:1.7;
+    }
+
+    .vp-forgot-email-pill{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:14px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(15,23,42,0.04);
+      border:1px solid rgba(148,163,184,0.18);
+      color:#334155;
+      font-size:0.84rem;
+      line-height:1.55;
+    }
+
+    .vp-forgot-email-pill i{
+      color:#0d9488;
+      font-size:0.98rem;
+      margin-top:2px;
+    }
+
+    .vp-forgot-form{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .vp-forgot-input-wrap{
+      position:relative;
+    }
+
+    .vp-forgot-input-wrap i{
+      position:absolute;
+      left:14px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#94a3b8;
+      font-size:0.96rem;
+      pointer-events:none;
+    }
+
+    .vp-forgot-input{
+      width:100%;
+      height:50px;
+      border-radius:12px;
+      border:1px solid #dbe4ea;
+      background:#fff;
+      padding:0 14px 0 40px;
+      font-size:0.94rem;
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .vp-forgot-input:focus{
+      border-color:#14b8a6;
+      box-shadow:0 0 0 4px rgba(20,184,166,0.16);
+    }
+
+    .vp-forgot-input.is-invalid{
+      border-color:#dc2626;
+      box-shadow:0 0 0 4px rgba(220,38,38,0.12);
+    }
+
+    .vp-forgot-meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .vp-forgot-helper{
+      margin:0;
+      color:#64748b;
+      font-size:0.8rem;
+      line-height:1.5;
+    }
+
+    .vp-inline-link{
+      border:none;
+      background:transparent;
+      padding:0;
+      color:#0d9488;
+      font-size:0.82rem;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+    }
+
+    .vp-inline-link:hover{
+      color:#0f766e;
+      text-decoration:underline;
+    }
+
+    .vp-forgot-error{
+      display:none;
+      font-size:0.82rem;
+      color:#dc2626;
+      margin-top:-2px;
+    }
+
+    .vp-forgot-error.show{
+      display:block;
+    }
+
+    .vp-forgot-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .vp-forgot-btn,
+    .vp-forgot-ghost-btn{
+      height:46px;
+      border:none;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+
+    .vp-forgot-btn{
+      flex:1;
+      background:#0d9488;
+      color:#fff;
+      box-shadow:0 14px 26px rgba(13,148,136,0.22);
+    }
+
+    .vp-forgot-btn:hover{
+      background:#0f766e;
+      transform:translateY(-1px);
+    }
+
+    .vp-forgot-btn[disabled]{
+      opacity:.78;
+      cursor:wait;
+      transform:none;
+    }
+
+    .vp-forgot-ghost-btn{
+      min-width:110px;
+      padding:0 18px;
+      background:rgba(15,23,42,0.05);
+      color:#334155;
+    }
+
+    .vp-forgot-ghost-btn:hover{
+      background:rgba(15,23,42,0.09);
+      transform:translateY(-1px);
+    }
+
+    .vp-forgot-success{
+      display:none;
+      margin-top:6px;
+      padding:16px;
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(240,253,244,0.95), rgba(255,255,255,0.98));
+      border:1px solid rgba(34,197,94,0.14);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.55);
+    }
+
+    .vp-forgot-success.show{
+      display:block;
+    }
+
+    .vp-forgot-success-top{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .vp-forgot-success-ico{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(22,163,74,0.14);
+      color:#16a34a;
+      font-size:1.15rem;
+      flex:0 0 40px;
+    }
+
+    .vp-forgot-success-title{
+      margin:0 0 3px;
+      font-size:1rem;
+      font-weight:800;
+      color:#14532d;
+    }
+
+    .vp-forgot-success-subtitle{
+      margin:0;
+      font-size:0.86rem;
+      line-height:1.6;
+      color:#3f6212;
+    }
+
+    .vp-forgot-checklist{
+      margin:0 0 14px;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:8px;
+    }
+
+    .vp-forgot-checklist li{
+      display:flex;
+      gap:10px;
+      color:#3f6212;
+      font-size:0.83rem;
+      line-height:1.55;
+    }
+
+    .vp-forgot-checklist li::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#22c55e;
+      margin-top:6px;
+      flex:0 0 8px;
+      box-shadow:0 0 0 4px rgba(34,197,94,0.12);
+    }
+
+    .vp-forgot-success-email{
+      font-weight:800;
+      color:#14532d;
+      word-break:break-word;
+    }
+
+    .vp-forgot-success-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .vp-forgot-popup[data-state="success"] .vp-forgot-form-wrap{
+      display:none;
+    }
+
+    .vp-forgot-popup[data-state="success"] .vp-forgot-success{
+      display:block;
+    }
+
+    .vp-forgot-popup[data-state="default"] .vp-forgot-success{
+      display:none;
+    }
+
+    @media (max-width: 580px){
+      .vp-forgot-popup{
+        width:calc(100vw - 20px);
+        max-height:calc(100vh - 20px);
+      }
+
+      .vp-forgot-shell{
+        padding:18px 16px 16px;
+      }
+
+      .vp-forgot-header{
+        gap:12px;
+      }
+
+      .vp-forgot-actions,
+      .vp-forgot-success-actions{
+        flex-direction:column-reverse;
+      }
+
+      .vp-forgot-btn,
+      .vp-forgot-ghost-btn{
+        width:100%;
+      }
+
+      .top-right-notice-stack{
+        top:12px;
+        right:12px;
+        left:12px;
+      }
+
+      .top-right-notice{
+        min-width:0;
+        max-width:none;
+      }
+    }
+
+</style>
+</head>
+<body>
+  <div id="topRightNoticeStack" class="top-right-notice-stack" aria-live="polite" aria-atomic="true"></div>
+  <div class="vp-forgot-overlay" id="vpForgotOverlay" aria-hidden="true"></div>
+  <div class="vp-forgot-popup" id="vpForgotPopup" data-state="default" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vpForgotTitle" aria-describedby="vpForgotDescription">
+    <div class="vp-forgot-shell">
+      <div class="vp-forgot-header">
+        <div class="vp-forgot-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="vp-forgot-header-copy">
+          <p class="vp-forgot-kicker">Password Recovery</p>
+          <h3 id="vpForgotTitle">Reset your password</h3>
+        </div>
+        <button class="vp-forgot-close" id="vpForgotClose" type="button" aria-label="Close forgot password dialog">&times;</button>
+      </div>
+
+      <div class="vp-forgot-form-wrap">
+        <p class="vp-forgot-desc" id="vpForgotDescription">
+          Enter the email linked to your account and we will prepare reset instructions with a few security reminders.
+        </p>
+
+        <div class="vp-forgot-email-pill" id="vpForgotPrefillHint">
+          <i class="bi bi-info-circle-fill"></i>
+          <div>Use the same email you normally sign in with. We will prefill it for you when possible.</div>
+        </div>
+
+        <form class="vp-forgot-form" id="vpForgotForm" novalidate>
+          <div class="vp-forgot-input-wrap">
+            <i class="bi bi-envelope"></i>
+            <input type="email" class="vp-forgot-input" id="vpForgotEmail" placeholder="Enter your email address" autocomplete="email" />
+          </div>
+
+          <div class="vp-forgot-meta">
+            <p class="vp-forgot-helper">Tip: check Spam or Promotions if the reset message does not appear.</p>
+            <button class="vp-inline-link" id="vpForgotUseEmailBtn" type="button">Use my sign-in email</button>
+          </div>
+
+          <div class="vp-forgot-error" id="vpForgotError"></div>
+
+          <div class="vp-forgot-actions">
+            <button class="vp-forgot-ghost-btn" id="vpForgotCancel" type="button">Cancel</button>
+            <button class="vp-forgot-btn" id="vpForgotSubmitBtn" type="submit">Send Reset Link</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="vp-forgot-success" id="vpForgotSuccess">
+        <div class="vp-forgot-success-top">
+          <div class="vp-forgot-success-ico"><i class="bi bi-check-circle-fill"></i></div>
+          <div>
+            <p class="vp-forgot-success-title">Reset request prepared</p>
+            <p class="vp-forgot-success-subtitle">
+              We have queued password reset guidance for <span class="vp-forgot-success-email" id="vpForgotSuccessEmail">your email</span>.
+            </p>
+          </div>
+        </div>
+
+        <ul class="vp-forgot-checklist">
+          <li>Watch for a message from VerifiedPro within the next 5 to 10 minutes.</li>
+          <li>If you request multiple emails, use the most recent reset link for security.</li>
+          <li>Still stuck? Contact support at <a class="vp-inline-link" href="mailto:hello@verifiedpro.ph?subject=VerifiedPro%20Password%20Reset%20Help">hello@verifiedpro.ph</a>.</li>
+        </ul>
+
+        <div class="vp-forgot-success-actions">
+          <button class="vp-forgot-ghost-btn" id="vpForgotBackBtn" type="button">Edit Email</button>
+          <button class="vp-forgot-btn" id="vpForgotResendBtn" type="button">Send Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="arc one"></div>
+    <div class="arc two"></div>
+    <div class="dots">
+      <span class="dot d1"></span>
+      <span class="dot d2"></span>
+      <span class="dot d3"></span>
+      <span class="dot d4"></span>
+      <span class="dot d5"></span>
+    </div>
+  </div>
+
+  <main class="login-card" aria-label="VerifiedPro login">
+    <div class="logo-row">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5.5 8.8V20h13V8.8"></path>
+        <path d="M9.5 20v-5.5h5V20"></path>
+      </svg>
+      <div class="logo-text">VerifiedPro</div>
+    </div>
+
+    <h1>Login</h1>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" placeholder="username@gmail.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="passwordInput">Password</label>
+        <div class="input-wrap">
+          <input id="passwordInput" class="password-input" type="password" placeholder="Password" autocomplete="current-password" />
+          <button class="toggle-btn" id="togglePassword" type="button" aria-label="Show password">
+            <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 12s3.8-6.5 10.5-6.5S22.5 12 22.5 12 18.7 18.5 12 18.5 1.5 12 1.5 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="remember-forgot-row">
+        <label class="remember-me-label">
+          <input type="checkbox" id="rememberMeCheck" />
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-password forgot-link">Forgot Password?</a>
+      </div>
+
+      <button type="submit" id="loginSubmitBtn" class="sign-in-btn">Sign In</button>
+
+      <div class="divider">or continue with</div>
+
+      <button type="button" class="google-btn" aria-label="Continue with Google">
+        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12.24 10.29v3.96h5.51c-.24 1.27-.96 2.35-2.05 3.08l3.31 2.57c1.93-1.78 3.04-4.4 3.04-7.52 0-.73-.07-1.43-.2-2.09H12.24z"/>
+          <path fill="#4285F4" d="M12.24 22c2.75 0 5.05-.91 6.73-2.47l-3.31-2.57c-.92.62-2.09.99-3.42.99-2.63 0-4.86-1.77-5.66-4.15H3.16v2.62A10.16 10.16 0 0 0 12.24 22z"/>
+          <path fill="#FBBC05" d="M6.58 13.8a6.11 6.11 0 0 1 0-3.6V7.58H3.16a10.16 10.16 0 0 0 0 8.84l3.42-2.62z"/>
+          <path fill="#34A853" d="M12.24 6.05c1.49 0 2.82.51 3.87 1.5l2.9-2.9C17.28 3.03 14.98 2 12.24 2 8.26 2 4.83 4.28 3.16 7.58L6.58 10.2c.8-2.38 3.03-4.15 5.66-4.15z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="register">Don't have an account yet? <a href="signup.html" style="color:inherit;text-decoration:none;"><strong>Register for free</strong></a></p>
+    </form>
+
+    <div class="copyright">© 2026 All Rights Reserved</div>
+  </main>
+
+
+  <script>
+
+    function initPageTransitions() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const transitionDuration = prefersReducedMotion ? 0 : 280;
+      const overlay = document.createElement('div');
+      let isNavigating = false;
+
+      overlay.className = 'vp-page-transition-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+
+      requestAnimationFrame(function () {
+        document.body.classList.add('vp-page-ready');
+        document.body.classList.remove('vp-page-leaving');
+      });
+
+      function isPlainLeftClick(event) {
+        return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+      }
+
+      function isInternalUrl(url) {
+        return url.origin === window.location.origin;
+      }
+
+      function shouldHandleLink(link, event) {
+        if (!link || !isPlainLeftClick(event)) return false;
+        if (link.hasAttribute('download')) return false;
+        const target = (link.getAttribute('target') || '').toLowerCase();
+        if (target && target !== '_self') return false;
+        const href = link.getAttribute('href');
+        if (!href || href === '#' || href.startsWith('#')) return false;
+        if (/^(mailto:|tel:|sms:|javascript:)/i.test(href)) return false;
+
+        let url;
+        try {
+          url = new URL(link.href, window.location.href);
+        } catch (error) {
+          return false;
+        }
+
+        if (!isInternalUrl(url)) return false;
+        if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return false;
+        return true;
+      }
+
+      function navigateWithTransition(url, options) {
+        const settings = options || {};
+        const destination = new URL(url, window.location.href);
+        const samePageHash = destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash;
+
+        if (samePageHash || !isInternalUrl(destination) || isNavigating) {
+          if (settings.replace) window.location.replace(destination.href);
+          else window.location.href = destination.href;
+          return;
+        }
+
+        isNavigating = true;
+        document.body.classList.remove('vp-page-ready');
+        document.body.classList.add('vp-page-leaving');
+
+        window.setTimeout(function () {
+          if (settings.replace) window.location.replace(destination.href);
+          else window.location.href = destination.href;
+        }, transitionDuration);
+      }
+
+      document.addEventListener('click', function (event) {
+        const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+        if (!shouldHandleLink(link, event)) return;
+        event.preventDefault();
+        navigateWithTransition(link.href);
+      });
+
+      document.addEventListener('submit', function (event) {
+        if (event.defaultPrevented) return;
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        const action = form.getAttribute('action');
+        const method = (form.getAttribute('method') || 'get').toLowerCase();
+        if (!action || action === '#' || action.startsWith('#') || method !== 'get') return;
+
+        let destination;
+        try {
+          destination = new URL(action, window.location.href);
+        } catch (error) {
+          return;
+        }
+        if (!isInternalUrl(destination)) return;
+
+        event.preventDefault();
+        navigateWithTransition(destination.href);
+      });
+
+      window.addEventListener('pageshow', function () {
+        isNavigating = false;
+        document.body.classList.remove('vp-page-leaving');
+        requestAnimationFrame(function () {
+          document.body.classList.add('vp-page-ready');
+        });
+      });
+
+      return navigateWithTransition;
+    }
+
+    const navigateWithPageTransition = initPageTransitions();
+
+    const USERS_KEY = 'vp_users';
+    const DEMO_EMAIL = 'demo@verifiedpro.ph';
+    const DEMO_PASSWORD = 'VerifiedPro2025';
+    const DEMO_USER = {
+      id: 'user-demo',
+      fullName: 'Demo User',
+      email: DEMO_EMAIL,
+      password: DEMO_PASSWORD,
+      role: 'homeowner',
+      createdAt: '2026-04-25T10:00:00.000Z'
+    };
+    const REMEMBER_KEY = 'vp_remembered_email';
+    const FAILED_ATTEMPTS_KEY = 'vp_login_failed_attempts';
+    const LOCKOUT_UNTIL_KEY = 'vp_login_lockout_until';
+    const MAX_FAILED_ATTEMPTS = 3;
+    const LOCKOUT_MS = 30000;
+
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const toggleButton = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const forgotPasswordLink = document.querySelector('.forgot-link');
+    const rememberMe = document.getElementById('rememberMeCheck');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    const topRightNoticeStack = document.getElementById('topRightNoticeStack');
+    let lockoutTimer = null;
+
+    const forgotOverlay = document.getElementById('vpForgotOverlay');
+    const forgotPopup = document.getElementById('vpForgotPopup');
+    const forgotCloseBtn = document.getElementById('vpForgotClose');
+    const forgotCancelBtn = document.getElementById('vpForgotCancel');
+    const forgotBackBtn = document.getElementById('vpForgotBackBtn');
+    const forgotUseEmailBtn = document.getElementById('vpForgotUseEmailBtn');
+    const forgotForm = document.getElementById('vpForgotForm');
+    const forgotEmailInput = document.getElementById('vpForgotEmail');
+    const forgotError = document.getElementById('vpForgotError');
+    const forgotPrefillHint = document.getElementById('vpForgotPrefillHint');
+    const forgotSuccessEmail = document.getElementById('vpForgotSuccessEmail');
+    const forgotSubmitBtn = document.getElementById('vpForgotSubmitBtn');
+    const forgotResendBtn = document.getElementById('vpForgotResendBtn');
+
+    function showTopRightNotice(title, message) {
+      if (!topRightNoticeStack) return;
+
+      const notice = document.createElement('div');
+      notice.className = 'top-right-notice';
+      notice.innerHTML = `
+        <p class="top-right-notice-title">${title}</p>
+        <p class="top-right-notice-text">${message}</p>
+      `;
+
+      topRightNoticeStack.appendChild(notice);
+
+      requestAnimationFrame(function () {
+        notice.classList.add('show');
+      });
+
+      window.setTimeout(function () {
+        notice.classList.remove('show');
+        window.setTimeout(function () {
+          notice.remove();
+        }, 300);
+      }, 2800);
+    }
+
+    function setSubmitting(isSubmitting, label) {
+      if (!submitBtn) return;
+      submitBtn.disabled = isSubmitting;
+      submitBtn.textContent = label || 'Sign In';
+    }
+
+    function maskEmail(email) {
+      if (!email || email.indexOf('@') === -1) return email;
+      const parts = email.split('@');
+      const local = parts[0];
+      const domain = parts[1];
+      if (local.length <= 2) return local.charAt(0) + '***@' + domain;
+      return local.slice(0, 2) + '***' + local.slice(-1) + '@' + domain;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function normalizeEmail(email) {
+      return String(email || '').trim().toLowerCase();
+    }
+
+    function readUsers() {
+      try {
+        const rawUsers = localStorage.getItem(USERS_KEY);
+        if (!rawUsers) return [];
+        const parsedUsers = JSON.parse(rawUsers);
+        if (Array.isArray(parsedUsers)) return parsedUsers;
+        if (parsedUsers && Array.isArray(parsedUsers.vp_users)) return parsedUsers.vp_users;
+        return [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(Array.isArray(users) ? users : []));
+    }
+
+    function initializeDefaultUsers() {
+      const users = readUsers();
+      const hasDemoUser = users.some(function (user) { return normalizeEmail(user.email) === DEMO_EMAIL; });
+      if (!hasDemoUser) {
+        users.unshift(Object.assign({}, DEMO_USER));
+        writeUsers(users);
+      }
+      return users;
+    }
+
+    function findUserByEmail(email) {
+      const targetEmail = normalizeEmail(email);
+      return initializeDefaultUsers().find(function (user) {
+        return normalizeEmail(user.email) === targetEmail;
+      }) || null;
+    }
+
+    function setLockoutButton(until) {
+      if (!submitBtn) return;
+      if (lockoutTimer) window.clearInterval(lockoutTimer);
+
+      function tick() {
+        const remaining = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+        if (remaining <= 0) {
+          sessionStorage.removeItem(LOCKOUT_UNTIL_KEY);
+          sessionStorage.removeItem(FAILED_ATTEMPTS_KEY);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+          if (lockoutTimer) {
+            window.clearInterval(lockoutTimer);
+            lockoutTimer = null;
+          }
+          showTopRightNotice('Sign In Available', 'You can try signing in again now.');
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Try again in ' + remaining + 's';
+      }
+
+      tick();
+      lockoutTimer = window.setInterval(tick, 1000);
+    }
+
+    function syncLockout() {
+      const lockoutUntil = Number(sessionStorage.getItem(LOCKOUT_UNTIL_KEY) || 0);
+      if (lockoutUntil > Date.now()) setLockoutButton(lockoutUntil);
+      else {
+        sessionStorage.removeItem(LOCKOUT_UNTIL_KEY);
+        sessionStorage.removeItem(FAILED_ATTEMPTS_KEY);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+        }
+      }
+    }
+
+    function registerFailedLogin(message) {
+      const failedAttempts = Number(sessionStorage.getItem(FAILED_ATTEMPTS_KEY) || 0) + 1;
+      sessionStorage.setItem(FAILED_ATTEMPTS_KEY, String(failedAttempts));
+
+      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        const lockoutUntil = Date.now() + LOCKOUT_MS;
+        sessionStorage.setItem(LOCKOUT_UNTIL_KEY, String(lockoutUntil));
+        showTopRightNotice('Sign In Locked', 'Too many failed attempts. Please wait 30 seconds and try again.');
+        setLockoutButton(lockoutUntil);
+        return;
+      }
+
+      const attemptsLeft = MAX_FAILED_ATTEMPTS - failedAttempts;
+      showTopRightNotice('Sign In Failed', message + ' ' + attemptsLeft + ' attempt' + (attemptsLeft === 1 ? '' : 's') + ' remaining.');
+    }
+
+    function clearFailedLoginState() {
+      sessionStorage.removeItem(FAILED_ATTEMPTS_KEY);
+      sessionStorage.removeItem(LOCKOUT_UNTIL_KEY);
+      if (lockoutTimer) {
+        window.clearInterval(lockoutTimer);
+        lockoutTimer = null;
+      }
+    }
+
+    function completeLogin(user) {
+      const fullName = user.fullName || 'VerifiedPro User';
+      const email = user.email || '';
+
+      if (rememberMe && rememberMe.checked) {
+        localStorage.setItem(REMEMBER_KEY, email);
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+
+      clearFailedLoginState();
+      sessionStorage.setItem('vp_logged_in', 'true');
+      sessionStorage.setItem('vp_logged_in_user_email', email);
+      sessionStorage.setItem('vp_user_name', fullName);
+
+      setSubmitting(true, 'Signing In...');
+      showTopRightNotice('Welcome back, ' + fullName + '!', 'Redirecting now...');
+
+      window.setTimeout(function () {
+        navigateWithPageTransition('index.html', { replace: true });
+      }, 800);
+    }
+
+    function getBestForgotEmail() {
+      const typedEmail = (emailInput && emailInput.value.trim()) || '';
+      const rememberedEmail = localStorage.getItem(REMEMBER_KEY) || '';
+      return typedEmail || rememberedEmail || '';
+    }
+
+    function updateForgotHint(email) {
+      if (!forgotPrefillHint) return;
+      const resolvedEmail = email || '';
+      if (resolvedEmail) {
+        forgotPrefillHint.innerHTML = '<i class="bi bi-envelope-check-fill"></i><div>We found <strong>' + resolvedEmail + '</strong> from your current sign-in details. You can change it before sending.</div>';
+        return;
+      }
+      forgotPrefillHint.innerHTML = '<i class="bi bi-info-circle-fill"></i><div>Use the same email you normally sign in with. We will prefill it for you when possible.</div>';
+    }
+
+    function setForgotState(state) {
+      if (!forgotPopup) return;
+      forgotPopup.setAttribute('data-state', state);
+    }
+
+    function clearForgotError() {
+      if (forgotError) {
+        forgotError.textContent = '';
+        forgotError.classList.remove('show');
+      }
+      if (forgotEmailInput) forgotEmailInput.classList.remove('is-invalid');
+    }
+
+    function showForgotError(message) {
+      if (!forgotError || !forgotEmailInput) return;
+      forgotError.textContent = message;
+      forgotError.classList.add('show');
+      forgotEmailInput.classList.add('is-invalid');
+      forgotEmailInput.focus();
+    }
+
+    function openForgotPopup(prefillEmail) {
+      if (!forgotPopup || !forgotOverlay || !forgotEmailInput) return;
+      const bestEmail = typeof prefillEmail === 'string' ? prefillEmail : getBestForgotEmail();
+      clearForgotError();
+      setForgotState('default');
+      forgotEmailInput.value = bestEmail;
+      updateForgotHint(bestEmail);
+      forgotOverlay.classList.add('show');
+      forgotOverlay.setAttribute('aria-hidden', 'false');
+      forgotPopup.classList.add('show');
+      forgotPopup.setAttribute('aria-hidden', 'false');
+      window.setTimeout(function () {
+        forgotEmailInput.focus();
+        forgotEmailInput.select();
+      }, 60);
+    }
+
+    function closeForgotPopup(restoreFocus) {
+      if (!forgotPopup || !forgotOverlay) return;
+      forgotPopup.classList.remove('show');
+      forgotPopup.setAttribute('aria-hidden', 'true');
+      forgotOverlay.classList.remove('show');
+      forgotOverlay.setAttribute('aria-hidden', 'true');
+      clearForgotError();
+      setForgotState('default');
+      if (restoreFocus && forgotPasswordLink) {
+        window.setTimeout(function () {
+          forgotPasswordLink.focus();
+        }, 120);
+      }
+    }
+
+    function runForgotFlow(email, options) {
+      const submitLabel = options && options.resend ? 'Sending Again...' : 'Sending Reset Link...';
+      const successTitle = options && options.resend ? 'Reset email sent again' : 'Reset request prepared';
+
+      if (!forgotSubmitBtn || !forgotResendBtn || !forgotPopup || !forgotSuccessEmail) return;
+
+      forgotSubmitBtn.disabled = true;
+      forgotResendBtn.disabled = true;
+      forgotSubmitBtn.textContent = submitLabel;
+
+      window.setTimeout(function () {
+        forgotSuccessEmail.textContent = maskEmail(email);
+        const titleNode = forgotPopup.querySelector('.vp-forgot-success-title');
+        if (titleNode) titleNode.textContent = successTitle;
+        setForgotState('success');
+        forgotSubmitBtn.disabled = false;
+        forgotResendBtn.disabled = false;
+        forgotSubmitBtn.textContent = 'Send Reset Link';
+      }, 850);
+    }
+
+    initializeDefaultUsers();
+
+    const rememberedEmail = localStorage.getItem(REMEMBER_KEY);
+    if (rememberedEmail && emailInput) {
+      emailInput.value = rememberedEmail;
+      if (rememberMe) rememberMe.checked = true;
+    }
+
+    syncLockout();
+
+    if (toggleButton && passwordInput && eyeIcon) {
+      toggleButton.addEventListener('click', function () {
+        const showing = passwordInput.type === 'text';
+        passwordInput.type = showing ? 'password' : 'text';
+        toggleButton.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+
+        eyeIcon.innerHTML = showing
+          ? '<path d="M1.5 12s3.8-6.5 10.5-6.5S22.5 12 22.5 12 18.7 18.5 12 18.5 1.5 12 1.5 12Z"></path><circle cx="12" cy="12" r="3"></circle>'
+          : '<path d="m3 3 18 18"></path><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6"></path><path d="M6.7 6.8C3.8 8.5 1.5 12 1.5 12s3.8 6.5 10.5 6.5c2.2 0 4.1-.7 5.7-1.8"></path><path d="M14.8 6A11 11 0 0 1 22.5 12s-1 1.7-2.8 3.3"></path>';
+      });
+    }
+
+    if (forgotPasswordLink) {
+      forgotPasswordLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        openForgotPopup();
+      });
+    }
+
+    if (forgotUseEmailBtn) {
+      forgotUseEmailBtn.addEventListener('click', function () {
+        const bestEmail = getBestForgotEmail() || DEMO_EMAIL;
+        if (forgotEmailInput) {
+          forgotEmailInput.value = bestEmail;
+          forgotEmailInput.focus();
+          forgotEmailInput.select();
+        }
+        updateForgotHint(bestEmail);
+        clearForgotError();
+      });
+    }
+
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = (forgotEmailInput && forgotEmailInput.value.trim()) || '';
+        clearForgotError();
+
+        if (!email) {
+          showForgotError('Please enter the email address associated with your account.');
+          return;
+        }
+
+        if (!isValidEmail(email)) {
+          showForgotError('Please enter a valid email address so we know where to send the reset instructions.');
+          return;
+        }
+
+        updateForgotHint(email);
+        runForgotFlow(email);
+      });
+    }
+
+    if (forgotResendBtn) {
+      forgotResendBtn.addEventListener('click', function () {
+        const email = (forgotEmailInput && forgotEmailInput.value.trim()) || '';
+        if (!email || !isValidEmail(email)) {
+          setForgotState('default');
+          showForgotError('Please confirm a valid email address before sending again.');
+          return;
+        }
+        runForgotFlow(email, { resend: true });
+      });
+    }
+
+    if (forgotBackBtn) {
+      forgotBackBtn.addEventListener('click', function () {
+        setForgotState('default');
+        if (forgotEmailInput) {
+          forgotEmailInput.focus();
+          forgotEmailInput.select();
+        }
+      });
+    }
+
+    [forgotCloseBtn, forgotCancelBtn].forEach(function (button) {
+      if (!button) return;
+      button.addEventListener('click', function () {
+        closeForgotPopup(true);
+      });
+    });
+
+    if (forgotOverlay) {
+      forgotOverlay.addEventListener('click', function () {
+        closeForgotPopup(true);
+      });
+    }
+
+    if (forgotEmailInput) {
+      forgotEmailInput.addEventListener('input', function () {
+        clearForgotError();
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && forgotPopup && forgotPopup.classList.contains('show')) {
+        closeForgotPopup(true);
+      }
+    });
+
+
+
+    document.querySelectorAll('.google-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        showTopRightNotice('Social Login', 'Social login is ready for backend integration');
+      });
+    });
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const lockoutUntil = Number(sessionStorage.getItem(LOCKOUT_UNTIL_KEY) || 0);
+        if (lockoutUntil > Date.now()) {
+          setLockoutButton(lockoutUntil);
+          return;
+        }
+
+        const email = (emailInput && emailInput.value.trim()) || '';
+        const password = (passwordInput && passwordInput.value) || '';
+
+        if (!email || !password) {
+          showTopRightNotice('Missing Information', 'Please enter both your email and password.');
+          return;
+        }
+
+        if (!isValidEmail(email)) {
+          showTopRightNotice('Invalid Email', 'Please enter a valid email address.');
+          return;
+        }
+
+        const user = findUserByEmail(email);
+
+        if (!user) {
+          setSubmitting(false, 'Sign In');
+          registerFailedLogin('No account found with this email. Please sign up first.');
+          return;
+        }
+
+        if (user.password !== password) {
+          setSubmitting(false, 'Sign In');
+          registerFailedLogin('Invalid password. Please try again.');
+          return;
+        }
+
+        completeLogin(user);
+      });
+    }
+  </script>
+
+</body>
+</html>

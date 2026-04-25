@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerifiedPro — About</title>
+<script>
+    if (sessionStorage.getItem('vp_logged_in') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="nav">
+<div class="vp-nav-container">
+<a class="vp-brand" href="index.html">
+<img alt="VerifiedPro" src="Logo.png" style="height: 40px; width: auto;"/>
+<span class="vp-brand-name">VerifiedPro</span>
+</a>
+<nav aria-label="Primary" class="vp-nav-center">
+<a data-page="index.html" href="index.html">Home</a>
+<a data-page="professionals.html" href="professionals.html">Professionals</a>
+<a data-page="about.html" href="about.html">About</a>
+<a data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-nav-right">
+<div class="vp-user-menu" id="vpUserMenu">
+<button aria-expanded="false" aria-haspopup="true" class="vp-user-trigger" id="vpUserTrigger" type="button">
+<span class="vp-user-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</span>
+<span class="vp-user-name" data-vp-user-name="">Demo User</span>
+<i class="bi bi-chevron-down"></i>
+</button>
+<div class="vp-user-dropdown" id="vpUserDropdown">
+<div class="vp-user-card">
+<div class="vp-user-card-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-user-card-name" data-vp-user-name="">Demo User</div>
+<div class="vp-user-card-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<hr class="vp-dropdown-divider"/>
+<a class="vp-dropdown-item" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-dropdown-item" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-dropdown-item" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-dropdown-item" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<hr class="vp-dropdown-divider"/>
+<button class="vp-dropdown-item" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+<button aria-expanded="false" aria-label="Toggle navigation" class="vp-mobile-toggle" id="vpMobileToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+</div>
+</div>
+</header>
+<div class="vp-mobile-menu" id="vpMobileMenu">
+<nav aria-label="Mobile" class="vp-mobile-nav">
+<a class="vp-mobile-link" data-page="index.html" href="index.html">Home</a>
+<a class="vp-mobile-link" data-page="professionals.html" href="professionals.html">Professionals</a>
+<a class="vp-mobile-link" data-page="about.html" href="about.html">About</a>
+<a class="vp-mobile-link" data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-mobile-account">
+<div class="vp-mobile-account-card">
+<div class="vp-mobile-account-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-mobile-account-name" data-vp-user-name="">Demo User</div>
+<div class="vp-mobile-account-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<div class="vp-mobile-actions">
+<a class="vp-mobile-action" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-mobile-action" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-mobile-action" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-mobile-action" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<button class="vp-mobile-action" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+</div>
+<main class="page-shell">
+<section class="section-pad bg-alt" style="padding-top:30px">
+<div class="container">
+<div class="text-center section-head" data-r="">
+<div class="chip mx-auto" style="display:inline-flex">About VerifiedPro</div>
+<h2 class="mt-3">Built on Trust,<br/><span class="hl">Powered by Service Excellence</span></h2>
+<div class="gradient-rule mx-auto mt-3"></div>
+<p style="max-width:620px;margin:18px auto 0;color:var(--gray-600);font-size:1.03rem;line-height:1.8">
+        VerifiedPro exists to make trusted home and business services easy to discover, compare, and book — with verified professionals and dependable customer support at every step.
+      </p>
+</div>
+<div class="row g-3" data-r="" style="transition-delay:.12s">
+<div class="col-6 col-md-3"><div class="metric-c"><div class="metric-n">10K<span style="color:var(--teal-500)">+</span></div><div class="metric-l">Happy Customers</div></div></div>
+<div class="col-6 col-md-3"><div class="metric-c"><div class="metric-n">2.5K<span style="color:var(--teal-500)">+</span></div><div class="metric-l">Verified Professionals</div></div></div>
+<div class="col-6 col-md-3"><div class="metric-c"><div class="metric-n">50K<span style="color:var(--teal-500)">+</span></div><div class="metric-l">Jobs Completed</div></div></div>
+<div class="col-6 col-md-3"><div class="metric-c"><div class="metric-n">4.9<span style="color:#f59e0b">★</span></div><div class="metric-l">Average Rating</div></div></div>
+</div>
+</div>
+</section>
+<section class="section-pad bg-white" id="testimonials">
+<div class="container">
+<div class="text-center section-head" data-r="">
+<div class="chip mx-auto" style="display:inline-flex">Customer Stories</div>
+<h2 class="mt-3">What Our Customers Say</h2>
+<div class="gradient-rule mx-auto mt-3"></div>
+</div>
+<div class="row g-4 mb-5">
+<div class="col-md-4" data-r="">
+<div class="testi">
+<div class="testi-q">"</div>
+<div class="stars mb-3" style="font-size:.85rem">★★★★★</div>
+<p class="testi-body">VerifiedPro made finding a reliable plumber effortless. Booked in minutes, the pro arrived right on time, and the work was immaculate. I'll never call anyone else.</p>
+<div class="testi-auth">
+<div class="testi-av" style="background:linear-gradient(135deg,var(--teal-500),var(--teal-800))">AC</div>
+<div>
+<div class="testi-name">Ana Castillo</div>
+<div class="testi-meta">Makati City · Plumbing Service</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-r="" style="transition-delay:.08s">
+<div class="testi">
+<div class="testi-q">"</div>
+<div class="stars mb-3" style="font-size:.85rem">★★★★★</div>
+<p class="testi-body">Needed an electrician urgently and found one within the hour. Professional, friendly, and very fairly priced. VerifiedPro is an absolute lifesaver I recommend to everyone.</p>
+<div class="testi-auth">
+<div class="testi-av" style="background:linear-gradient(135deg,var(--green-500),var(--green-600))">RM</div>
+<div>
+<div class="testi-name">Ramon Mendoza</div>
+<div class="testi-meta">Quezon City · Electrical</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4" data-r="" style="transition-delay:.16s">
+<div class="testi">
+<div class="testi-q">"</div>
+<div class="stars mb-3" style="font-size:.85rem">★★★★★</div>
+<p class="testi-body">The cleaning team was incredibly thorough and detail-oriented. My condo looks brand new! Booking was seamless and I could track everything in real time. Five stars.</p>
+<div class="testi-auth">
+<div class="testi-av" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)">KS</div>
+<div>
+<div class="testi-name">Karen Santos</div>
+<div class="testi-meta">BGC, Taguig · Cleaning Service</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3" data-r="" style="transition-delay:.12s">
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico"><i class="bi bi-shield-fill-check"></i></div>
+<div>
+<h6>Verified Standards</h6>
+<p>Every professional completes screening, identity checks, and quality reviews before joining the platform.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico" style="background:var(--green-100);color:var(--accent)"><i class="bi bi-people-fill"></i></div>
+<div>
+<h6>Customer-First Support</h6>
+<p>Our operations team monitors service quality, resolves issues quickly, and keeps every booking on track.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico" style="background:#fef3c7;color:#b45309"><i class="bi bi-graph-up-arrow"></i></div>
+<div>
+<h6>Growing Nationwide</h6>
+<p>VerifiedPro continues expanding its network to connect more households and businesses with trusted service experts.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-4 col-md-6">
+<a class="ft-brand-unit" href="index.html">
+
+<span class="ft-brand-name">VerifiedPro</span>
+</a>
+<p class="ft-tag">Connecting customers with verified and trusted local professionals across the Philippines. Quality service, guaranteed every time.</p>
+<div class="ft-social">
+<a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+<a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+<a href="#" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+<a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+<a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Navigate</div>
+<a class="ft-lnk" href="index.html">Home</a>
+<a class="ft-lnk" href="professionals.html">Professionals</a>
+<a class="ft-lnk" href="about.html">About</a>
+<a class="ft-lnk" href="contact.html">Contact</a>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Account</div>
+<a class="ft-lnk" href="profile.html">My Profile</a>
+<a class="ft-lnk" href="settings.html">Settings</a>
+<a class="ft-lnk" href="login.html">Log In</a>
+<a class="ft-lnk" data-action="signout" href="#">Sign Out</a>
+</div>
+<div class="col-lg-4 col-md-6">
+<div class="ft-col-h">Contact Us</div>
+<div class="ft-ci"><i class="bi bi-geo-alt-fill"></i><span>3F VerifiedPro Building, Katapatan Homes, Cabuyao City, Laguna, Philippines</span></div>
+<div class="ft-ci"><i class="bi bi-telephone-fill"></i><span>(02) 8123-4567 · 0917-VERIFIED</span></div>
+<div class="ft-ci"><i class="bi bi-envelope-fill"></i><span>hello@verifiedpro.ph</span></div>
+<div class="ft-ci"><i class="bi bi-clock-fill"></i><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></div>
+</div>
+</div>
+<div class="ft-bottom">
+<span>© 2025 VerifiedPro. All rights reserved.</span>
+<div class="ft-bottom-r">
+<a href="#" data-policy="privacy">Privacy Policy</a>
+<a href="#" data-policy="terms">Terms of Service</a>
+<a href="#" data-policy="cookies">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div>
+<button aria-label="Scroll back to top" class="scroll-top" id="scrollTopBtn" type="button">
+<i class="bi bi-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

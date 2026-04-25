@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerifiedPro — My Profile</title>
+<script>
+    if (sessionStorage.getItem('vp_logged_in') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="nav">
+<div class="vp-nav-container">
+<a class="vp-brand" href="index.html">
+<img alt="VerifiedPro" src="Logo.png" style="height: 40px; width: auto;"/>
+<span class="vp-brand-name">VerifiedPro</span>
+</a>
+<nav aria-label="Primary" class="vp-nav-center">
+<a data-page="index.html" href="index.html">Home</a>
+<a data-page="professionals.html" href="professionals.html">Professionals</a>
+<a data-page="about.html" href="about.html">About</a>
+<a data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-nav-right">
+<div class="vp-user-menu" id="vpUserMenu">
+<button aria-expanded="false" aria-haspopup="true" class="vp-user-trigger" id="vpUserTrigger" type="button">
+<span class="vp-user-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</span>
+<span class="vp-user-name" data-vp-user-name="">Demo User</span>
+<i class="bi bi-chevron-down"></i>
+</button>
+<div class="vp-user-dropdown" id="vpUserDropdown">
+<div class="vp-user-card">
+<div class="vp-user-card-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-user-card-name" data-vp-user-name="">Demo User</div>
+<div class="vp-user-card-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<hr class="vp-dropdown-divider"/>
+<a class="vp-dropdown-item" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-dropdown-item" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-dropdown-item" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-dropdown-item" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<hr class="vp-dropdown-divider"/>
+<button class="vp-dropdown-item" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+<button aria-expanded="false" aria-label="Toggle navigation" class="vp-mobile-toggle" id="vpMobileToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+</div>
+</div>
+</header>
+<div class="vp-mobile-menu" id="vpMobileMenu">
+<nav aria-label="Mobile" class="vp-mobile-nav">
+<a class="vp-mobile-link" data-page="index.html" href="index.html">Home</a>
+<a class="vp-mobile-link" data-page="professionals.html" href="professionals.html">Professionals</a>
+<a class="vp-mobile-link" data-page="about.html" href="about.html">About</a>
+<a class="vp-mobile-link" data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-mobile-account">
+<div class="vp-mobile-account-card">
+<div class="vp-mobile-account-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-mobile-account-name" data-vp-user-name="">Demo User</div>
+<div class="vp-mobile-account-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<div class="vp-mobile-actions">
+<a class="vp-mobile-action" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-mobile-action" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-mobile-action" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-mobile-action" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<button class="vp-mobile-action" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+</div>
+<main class="page-shell">
+<section class="section-pad bg-alt" style="padding-top:30px">
+<div class="container">
+<div class="section-head" data-r="">
+<div class="chip">Account</div>
+<h2 class="mt-3">My Profile</h2>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="row g-4">
+<div class="col-lg-4" data-r="">
+<div class="account-card text-center">
+<div class="profile-avatar-lg" id="profileAvatarInitials">DU</div>
+<h4 id="profileCardName">Demo User</h4>
+<p class="profile-email" id="profileCardEmail">demo@verifiedpro.ph</p>
+<div class="v-badge mt-3"><i class="bi bi-patch-check-fill"></i> Verified</div>
+<div class="mt-4">
+<a class="btn-s sm" href="#" id="changePhotoBtn">Change Photo</a>
+</div>
+<div class="account-meta-list">
+<span><strong>Member Since:</strong> Jan 2025</span>
+<span><strong>Bookings:</strong> 4</span>
+<span><strong>Reviews:</strong> 2</span>
+</div>
+</div>
+</div>
+<div class="col-lg-8" data-r="" style="transition-delay:.08s">
+<div class="profile-form-card">
+<div class="profile-dashboard" id="profileEnhancements">
+<div class="profile-stats-grid">
+<div class="profile-stat-card">
+<div class="profile-stat-icon"><i class="bi bi-calendar2-check"></i></div>
+<div>
+<span class="profile-stat-label">Total Bookings</span>
+<strong id="profileTotalBookings">4</strong>
+</div>
+</div>
+<div class="profile-stat-card">
+<div class="profile-stat-icon"><i class="bi bi-clock-history"></i></div>
+<div>
+<span class="profile-stat-label">Active Bookings</span>
+<strong id="profileActiveBookings">0</strong>
+</div>
+</div>
+<div class="profile-stat-card">
+<div class="profile-stat-icon"><i class="bi bi-check2-circle"></i></div>
+<div>
+<span class="profile-stat-label">Completed</span>
+<strong id="profileCompletedBookings">3</strong>
+</div>
+</div>
+<div class="profile-stat-card">
+<div class="profile-stat-icon"><i class="bi bi-wallet2"></i></div>
+<div>
+<span class="profile-stat-label">Total Spent</span>
+<strong id="profileTotalSpent">₱2,500</strong>
+</div>
+</div>
+</div>
+<div class="quick-actions-grid">
+<a class="profile-quick-card" href="professionals.html">
+<span class="quick-card-icon"><i class="bi bi-search"></i></span>
+<strong>Book a Service</strong>
+<span>Find a pro now</span>
+<em>Book Now <i class="bi bi-arrow-right"></i></em>
+</a>
+<a class="profile-quick-card" href="#favoriteProfessionalsSection">
+<span class="quick-card-icon"><i class="bi bi-heart"></i></span>
+<strong>View Favorites</strong>
+<span>See saved pros</span>
+<em>View Favorites <i class="bi bi-arrow-right"></i></em>
+</a>
+<a class="profile-quick-card" href="contact.html">
+<span class="quick-card-icon"><i class="bi bi-headset"></i></span>
+<strong>Contact Support</strong>
+<span>Get help 24/7</span>
+<em>Contact Us <i class="bi bi-arrow-right"></i></em>
+</a>
+</div>
+<div class="profile-progress-card">
+<div class="profile-progress-head">
+<div>
+<h3>Profile Completion</h3>
+<p>Complete your profile to get better professional matches!</p>
+</div>
+<strong id="profileCompletionPercent">70%</strong>
+</div>
+<div class="profile-progress-track" aria-hidden="true">
+<div class="profile-progress-fill" id="profileCompletionBar" style="width:70%"></div>
+</div>
+<div class="profile-completion-list" id="profileCompletionList"></div>
+</div>
+</div>
+<div class="section-head mb-4">
+<h3 style="font-size:1.4rem;font-weight:800">Personal Information</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<form class="account-form" id="profileForm">
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="firstName">First Name</label>
+<input class="form-control" id="firstName" type="text" value="Demo"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="lastName">Last Name</label>
+<input class="form-control" id="lastName" type="text" value="User"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="emailAddress">Email Address</label>
+<input class="form-control" id="emailAddress" type="email" value="demo@verifiedpro.ph"/><div class="invalid-feedback d-block profile-inline-error" hidden="" id="emailError">Please enter a valid email address.</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="phoneNumber">Phone Number</label>
+<input class="form-control" id="phoneNumber" type="text" value="0917-123-4567"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="locationCity">Location/City</label>
+<input class="form-control" id="locationCity" type="text" value="Makati City"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="bio">Bio</label>
+<textarea class="form-control" id="bio" maxlength="300">I use VerifiedPro to book trusted home service professionals for recurring maintenance and urgent repairs.</textarea><div class="bio-counter" id="bioCounter">106/300</div>
+</div>
+</div>
+<div class="d-flex justify-content-end mt-4">
+<button class="btn-p" id="saveProfileBtn" type="button">Save Changes</button>
+</div>
+<div class="section-head mb-4 mt-5">
+<h3 style="font-size:1.4rem;font-weight:800">Change Password</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="row g-3">
+<div class="col-12">
+<label class="form-label" for="currentPassword">Current Password</label>
+<input class="form-control" id="currentPassword" type="password" value=""/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="newPassword">New Password</label>
+<input class="form-control" id="newPassword" type="password" value=""/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="confirmPassword">Confirm Password</label>
+<input class="form-control" id="confirmPassword" type="password" value=""/>
+</div>
+</div>
+<div class="mt-4">
+<button class="btn-s" id="updatePasswordBtn" type="button">Update Password</button>
+</div>
+<div class="profile-extra-section" id="favoriteProfessionalsSection">
+<div class="section-head mb-4 mt-5">
+<h3 style="font-size:1.4rem;font-weight:800">Favorite Professionals</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="favorite-profile-grid" id="favoriteProfessionalsList" aria-live="polite"></div>
+</div>
+<div class="profile-extra-section" id="bookingHistorySection">
+<div class="section-head mb-4 mt-5">
+<h3 style="font-size:1.4rem;font-weight:800">Booking History</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="booking-history-list" id="bookingHistoryList" aria-live="polite"></div>
+<div class="mt-4">
+<a class="btn-p" href="professionals.html"><i class="bi bi-calendar-plus"></i> Book a New Service</a>
+</div>
+</div>
+<div class="profile-extra-section" id="emailPreferencesSection">
+<div class="section-head mb-4 mt-5">
+<h3 style="font-size:1.4rem;font-weight:800">Email Preferences</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="email-preferences-card">
+<label class="email-pref-row" for="prefBookingConfirmations">
+<span><strong>Booking confirmations and receipts</strong><small>Receive service confirmations and payment records.</small></span>
+<input checked="" data-email-pref="bookingConfirmations" id="prefBookingConfirmations" type="checkbox"/>
+</label>
+<label class="email-pref-row" for="prefServiceReminders">
+<span><strong>Service reminders and updates</strong><small>Get appointment reminders and schedule changes.</small></span>
+<input checked="" data-email-pref="serviceReminders" id="prefServiceReminders" type="checkbox"/>
+</label>
+<label class="email-pref-row" for="prefPromotions">
+<span><strong>Promotional offers and news</strong><small>Receive platform updates and seasonal discounts.</small></span>
+<input checked="" data-email-pref="promotions" id="prefPromotions" type="checkbox"/>
+</label>
+<label class="email-pref-row" for="prefFollowUps">
+<span><strong>Professional follow-up requests</strong><small>Allow pros to request post-service feedback.</small></span>
+<input checked="" data-email-pref="followUps" id="prefFollowUps" type="checkbox"/>
+</label>
+</div>
+</div>
+<div class="profile-extra-section" id="dangerZoneSection">
+<div class="section-head mb-4 mt-5">
+<h3 style="font-size:1.4rem;font-weight:800">Danger Zone</h3>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="danger-zone-card">
+<div>
+<strong>Delete Account</strong>
+<p>Delete your VerifiedPro account from this browser. This action clears your current session and saved user record.</p>
+</div>
+<button class="btn-s danger-action" id="deleteAccountBtn" type="button">Delete Account</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-4 col-md-6">
+<a class="ft-brand-unit" href="index.html">
+<span class="ft-brand-name">VerifiedPro</span>
+</a>
+<p class="ft-tag">Connecting customers with verified and trusted local professionals across the Philippines. Quality service, guaranteed every time.</p>
+<div class="ft-social">
+<a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+<a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+<a href="#" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+<a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+<a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Navigate</div>
+<a class="ft-lnk" href="index.html">Home</a>
+<a class="ft-lnk" href="professionals.html">Professionals</a>
+<a class="ft-lnk" href="about.html">About</a>
+<a class="ft-lnk" href="contact.html">Contact</a>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Account</div>
+<a class="ft-lnk" href="profile.html">My Profile</a>
+<a class="ft-lnk" href="settings.html">Settings</a>
+<a class="ft-lnk" href="login.html">Log In</a>
+<a class="ft-lnk" data-action="signout" href="#">Sign Out</a>
+</div>
+<div class="col-lg-4 col-md-6">
+<div class="ft-col-h">Contact Us</div>
+<div class="ft-ci"><i class="bi bi-geo-alt-fill"></i><span>3F VerifiedPro Building, Ayala Avenue, Makati City, Metro Manila, Philippines</span></div>
+<div class="ft-ci"><i class="bi bi-telephone-fill"></i><span>(02) 8123-4567 · 0917-VERIFIED</span></div>
+<div class="ft-ci"><i class="bi bi-envelope-fill"></i><span>hello@verifiedpro.ph</span></div>
+<div class="ft-ci"><i class="bi bi-clock-fill"></i><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></div>
+</div>
+</div>
+<div class="ft-bottom">
+<span>© 2025 VerifiedPro. All rights reserved.</span>
+<div class="ft-bottom-r">
+<a href="#" data-policy="privacy">Privacy Policy</a>
+<a href="#" data-policy="terms">Terms of Service</a>
+<a href="#" data-policy="cookies">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div>
+<button aria-label="Scroll back to top" class="scroll-top" id="scrollTopBtn" type="button">
+<i class="bi bi-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

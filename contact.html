@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerifiedPro — Contact</title>
+<script>
+    if (sessionStorage.getItem('vp_logged_in') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="nav">
+<div class="vp-nav-container">
+<a class="vp-brand" href="index.html">
+<img alt="VerifiedPro" src="Logo.png" style="height: 40px; width: auto;"/>
+<span class="vp-brand-name">VerifiedPro</span>
+</a>
+<nav aria-label="Primary" class="vp-nav-center">
+<a data-page="index.html" href="index.html">Home</a>
+<a data-page="professionals.html" href="professionals.html">Professionals</a>
+<a data-page="about.html" href="about.html">About</a>
+<a data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-nav-right">
+<div class="vp-user-menu" id="vpUserMenu">
+<button aria-expanded="false" aria-haspopup="true" class="vp-user-trigger" id="vpUserTrigger" type="button">
+<span class="vp-user-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</span>
+<span class="vp-user-name" data-vp-user-name="">Demo User</span>
+<i class="bi bi-chevron-down"></i>
+</button>
+<div class="vp-user-dropdown" id="vpUserDropdown">
+<div class="vp-user-card">
+<div class="vp-user-card-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-user-card-name" data-vp-user-name="">Demo User</div>
+<div class="vp-user-card-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<hr class="vp-dropdown-divider"/>
+<a class="vp-dropdown-item" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-dropdown-item" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-dropdown-item" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-dropdown-item" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<hr class="vp-dropdown-divider"/>
+<button class="vp-dropdown-item" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+<button aria-expanded="false" aria-label="Toggle navigation" class="vp-mobile-toggle" id="vpMobileToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+</div>
+</div>
+</header>
+<div class="vp-mobile-menu" id="vpMobileMenu">
+<nav aria-label="Mobile" class="vp-mobile-nav">
+<a class="vp-mobile-link" data-page="index.html" href="index.html">Home</a>
+<a class="vp-mobile-link" data-page="professionals.html" href="professionals.html">Professionals</a>
+<a class="vp-mobile-link" data-page="about.html" href="about.html">About</a>
+<a class="vp-mobile-link" data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-mobile-account">
+<div class="vp-mobile-account-card">
+<div class="vp-mobile-account-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-mobile-account-name" data-vp-user-name="">Demo User</div>
+<div class="vp-mobile-account-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<div class="vp-mobile-actions">
+<a class="vp-mobile-action" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-mobile-action" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-mobile-action" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-mobile-action" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<button class="vp-mobile-action" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+</div>
+<main class="page-shell">
+<section class="section-pad bg-white" style="padding-top:30px;padding-bottom:70px">
+<div class="container">
+<div class="text-center section-head" data-r="">
+<div class="chip mx-auto" style="display:inline-flex">Contact VerifiedPro</div>
+<h2 class="mt-3">Need Help Booking or<br/><span class="hl">Finding the Right Pro?</span></h2>
+<div class="gradient-rule mx-auto mt-3"></div>
+<p style="max-width:600px;margin:18px auto 0;color:var(--gray-600);font-size:1.03rem;line-height:1.8">
+        Reach out to our team for booking assistance, partnership inquiries, customer support, or questions about any service category.
+      </p>
+</div>
+<div class="row g-3" data-r="">
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico"><i class="bi bi-telephone-fill"></i></div>
+<div>
+<h6>Call Support</h6>
+<p>(02) 8123-4567 · 0917-VERIFIED</p>
+<a class="svc-lnk" href="tel:+63281234567">Call Now <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico" style="background:var(--green-100);color:var(--accent)"><i class="bi bi-envelope-fill"></i></div>
+<div>
+<h6>Email Us</h6>
+<p>hello@verifiedpro.ph</p>
+<a class="svc-lnk" href="mailto:hello@verifiedpro.ph">Send Email <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="pillar">
+<div class="pillar-ico" style="background:#fef3c7;color:#b45309"><i class="bi bi-geo-alt-fill"></i></div>
+<div>
+<h6>Visit the Office</h6>
+<p>3F VerifiedPro Building, Ayala Avenue, Makati City</p>
+<a class="svc-lnk" href="about.html">Learn More <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-pad bg-alt" style="padding-top:0;padding-bottom:90px">
+<div class="container">
+<div class="row g-4 align-items-stretch">
+<div class="col-lg-5" data-r="">
+<div class="contact-card contact-support-card h-100">
+<div class="chip mb-3">Support Desk</div>
+<h3>Send Us a Message</h3>
+<p class="section-subtitle">Tell us what you need and our support team will route your request to the right VerifiedPro specialist.</p>
+<div class="contact-detail-list">
+<div class="contact-detail-item">
+<i class="bi bi-clock-history"></i>
+<div>
+<strong>Fast response times</strong>
+<span>We typically respond to general inquiries within one business day.</span>
+</div>
+</div>
+<div class="contact-detail-item">
+<i class="bi bi-shield-check"></i>
+<div>
+<strong>Trusted assistance</strong>
+<span>Booking support, service issues, and account questions are handled by the VerifiedPro team.</span>
+</div>
+</div>
+<div class="contact-detail-item">
+<i class="bi bi-geo-alt"></i>
+<div>
+<strong>Nationwide coverage</strong>
+<span>Serving customers across Metro Manila and major Philippine cities.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-7" data-r="" style="transition-delay:.08s">
+<div class="contact-card contact-form-card h-100">
+<div class="chip mb-3">Contact Form</div>
+<h3>How can we help?</h3>
+<p class="section-subtitle mb-4">Complete the form below. All fields are required.</p>
+<form class="account-form" id="contactForm" novalidate="">
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="contactName">Name</label>
+<input class="form-control" id="contactName" placeholder="Your full name" type="text"/>
+<div class="invalid-feedback" id="contactNameError">Please enter your name.</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="contactEmail">Email</label>
+<input class="form-control" id="contactEmail" placeholder="you@example.com" type="email"/>
+<div class="invalid-feedback" id="contactEmailError">Please enter a valid email address.</div>
+</div>
+<div class="col-12">
+<label class="form-label" for="contactSubject">Subject</label>
+<input class="form-control" id="contactSubject" placeholder="What is this about?" type="text"/>
+<div class="invalid-feedback" id="contactSubjectError">Please enter a subject.</div>
+</div>
+<div class="col-12">
+<label class="form-label" for="contactMessage">Message</label>
+<textarea class="form-control" id="contactMessage" placeholder="Describe your question or request"></textarea>
+<div class="invalid-feedback" id="contactMessageError">Please enter your message.</div>
+</div>
+</div>
+<div class="d-flex justify-content-end mt-4">
+<button class="btn-p" id="contactSubmitBtn" type="submit"><i class="bi bi-send"></i> Send Message</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="cta">
+<div class="container">
+<div class="cta-z text-center" data-r="">
+<div class="chip chip-white mx-auto" style="display:inline-flex">Get Started Today</div>
+<h2 class="cta-h mt-3">Ready to Find Your<br/>Trusted Professional?</h2>
+<p class="cta-sub">
+        Join over 10,000 satisfied customers who rely on VerifiedPro for all their home and business service needs.
+      </p>
+<div class="cta-btns">
+<a class="btn-w" href="professionals.html"><i class="bi bi-lightning-charge-fill"></i> Book a Service Now</a>
+<a class="btn-gw" href="about.html">Learn More About Us</a>
+</div>
+<div class="cta-feats">
+<div class="cta-feat">
+<div class="cta-feat-ico"><i class="bi bi-shield-check"></i></div>
+<div><div class="cta-feat-ttl">100% Verified Pros</div><div class="cta-feat-sub">Every pro background-checked</div></div>
+</div>
+<div class="cta-feat">
+<div class="cta-feat-ico"><i class="bi bi-cash-coin"></i></div>
+<div><div class="cta-feat-ttl">Transparent Pricing</div><div class="cta-feat-sub">No hidden fees, ever</div></div>
+</div>
+<div class="cta-feat">
+<div class="cta-feat-ico"><i class="bi bi-headset"></i></div>
+<div><div class="cta-feat-ttl">24/7 Support</div><div class="cta-feat-sub">Always here to help you</div></div>
+</div>
+<div class="cta-feat">
+<div class="cta-feat-ico"><i class="bi bi-arrow-repeat"></i></div>
+<div><div class="cta-feat-ttl">Satisfaction Promise</div><div class="cta-feat-sub">Redo guarantee on every job</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-4 col-md-6">
+<a class="ft-brand-unit" href="index.html">
+<span class="ft-brand-name">VerifiedPro</span>
+</a>
+<p class="ft-tag">Connecting customers with verified and trusted local professionals across the Philippines. Quality service, guaranteed every time.</p>
+<div class="ft-social">
+<a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+<a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+<a href="#" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+<a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+<a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Navigate</div>
+<a class="ft-lnk" href="index.html">Home</a>
+<a class="ft-lnk" href="professionals.html">Professionals</a>
+<a class="ft-lnk" href="about.html">About</a>
+<a class="ft-lnk" href="contact.html">Contact</a>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Account</div>
+<a class="ft-lnk" href="profile.html">My Profile</a>
+<a class="ft-lnk" href="settings.html">Settings</a>
+<a class="ft-lnk" href="login.html">Log In</a>
+<a class="ft-lnk" data-action="signout" href="#">Sign Out</a>
+</div>
+<div class="col-lg-4 col-md-6">
+<div class="ft-col-h">Contact Us</div>
+<div class="ft-ci"><i class="bi bi-geo-alt-fill"></i><span>3F VerifiedPro Building, Katapatan Homes, Cabuyao City, Laguna, Philippines</span></div>
+<div class="ft-ci"><i class="bi bi-telephone-fill"></i><span>(02) 8123-4567 · 0917-VERIFIED</span></div>
+<div class="ft-ci"><i class="bi bi-envelope-fill"></i><span>hello@verifiedpro.ph</span></div>
+<div class="ft-ci"><i class="bi bi-clock-fill"></i><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></div>
+</div>
+</div>
+<div class="ft-bottom">
+<span>© 2025 VerifiedPro. All rights reserved.</span>
+<div class="ft-bottom-r">
+<a href="#" data-policy="privacy">Privacy Policy</a>
+<a href="#" data-policy="terms">Terms of Service</a>
+<a href="#" data-policy="cookies">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div>
+<button aria-label="Scroll back to top" class="scroll-top" id="scrollTopBtn" type="button">
+<i class="bi bi-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>(function () {
+  document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]').forEach(link => {
+    link.addEventListener('click', function () {
+      if (window.VerifiedPro) window.VerifiedPro.showToast('Opening your default app…', 'success');
+    });
+  });
+
+  const form = document.getElementById('contactForm');
+  const nameInput = document.getElementById('contactName');
+  const emailInput = document.getElementById('contactEmail');
+  const subjectInput = document.getElementById('contactSubject');
+  const messageInput = document.getElementById('contactMessage');
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setInvalid(field, invalid) {
+    field.classList.toggle('is-invalid', invalid);
+  }
+
+  [nameInput, emailInput, subjectInput, messageInput].forEach(field => {
+    field.addEventListener('input', function () {
+      field.classList.remove('is-invalid');
+    });
+  });
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const nameValid = !!nameInput.value.trim();
+      const emailValid = emailPattern.test(emailInput.value.trim());
+      const subjectValid = !!subjectInput.value.trim();
+      const messageValid = !!messageInput.value.trim();
+
+      setInvalid(nameInput, !nameValid);
+      setInvalid(emailInput, !emailValid);
+      setInvalid(subjectInput, !subjectValid);
+      setInvalid(messageInput, !messageValid);
+
+      if (!nameValid || !emailValid || !subjectValid || !messageValid) {
+        window.VerifiedPro.showToast('Please complete all required contact fields.', 'error');
+        return;
+      }
+
+      form.reset();
+      [nameInput, emailInput, subjectInput, messageInput].forEach(field => field.classList.remove('is-invalid'));
+      window.VerifiedPro.showToast('Your message has been sent successfully.', 'success');
+    });
+  }
+})();</script>
+</body>
+</html>

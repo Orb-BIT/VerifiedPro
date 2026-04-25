@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerifiedPro — Professionals</title>
+<script>
+    if (sessionStorage.getItem('vp_logged_in') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="nav">
+<div class="vp-nav-container">
+<a class="vp-brand" href="index.html">
+<img alt="VerifiedPro" src="Logo.png" style="height: 40px; width: auto;"/>
+<span class="vp-brand-name">VerifiedPro</span>
+</a>
+<nav aria-label="Primary" class="vp-nav-center">
+<a data-page="index.html" href="index.html">Home</a>
+<a data-page="professionals.html" href="professionals.html">Professionals</a>
+<a data-page="about.html" href="about.html">About</a>
+<a data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-nav-right">
+<div class="vp-user-menu" id="vpUserMenu">
+<button aria-expanded="false" aria-haspopup="true" class="vp-user-trigger" id="vpUserTrigger" type="button">
+<span class="vp-user-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</span>
+<span class="vp-user-name" data-vp-user-name="">Demo User</span>
+<i class="bi bi-chevron-down"></i>
+</button>
+<div class="vp-user-dropdown" id="vpUserDropdown">
+<div class="vp-user-card">
+<div class="vp-user-card-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-user-card-name" data-vp-user-name="">Demo User</div>
+<div class="vp-user-card-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<hr class="vp-dropdown-divider"/>
+<a class="vp-dropdown-item" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-dropdown-item" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-dropdown-item" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-dropdown-item" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<hr class="vp-dropdown-divider"/>
+<button class="vp-dropdown-item" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+<button aria-expanded="false" aria-label="Toggle navigation" class="vp-mobile-toggle" id="vpMobileToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+</div>
+</div>
+</header>
+<div class="vp-mobile-menu" id="vpMobileMenu">
+<nav aria-label="Mobile" class="vp-mobile-nav">
+<a class="vp-mobile-link" data-page="index.html" href="index.html">Home</a>
+<a class="vp-mobile-link" data-page="professionals.html" href="professionals.html">Professionals</a>
+<a class="vp-mobile-link" data-page="about.html" href="about.html">About</a>
+<a class="vp-mobile-link" data-page="contact.html" href="contact.html">Contact</a>
+</nav>
+<div class="vp-mobile-account">
+<div class="vp-mobile-account-card">
+<div class="vp-mobile-account-avatar" data-vp-user-initials="" data-vp-user-initials-style="single">D</div>
+<div>
+<div class="vp-mobile-account-name" data-vp-user-name="">Demo User</div>
+<div class="vp-mobile-account-email">demo@verifiedpro.ph</div>
+</div>
+</div>
+<div class="vp-mobile-actions">
+<a class="vp-mobile-action" href="profile.html">
+<span class="vp-item-left"><i class="bi bi-person"></i><span>My Profile</span></span>
+</a>
+<a class="vp-mobile-action" href="settings.html">
+<span class="vp-item-left"><i class="bi bi-gear"></i><span>Settings</span></span>
+</a>
+<button class="vp-mobile-action" data-action="notifications" type="button">
+<span class="vp-item-left"><i class="bi bi-bell"></i><span>Notifications</span></span>
+<span class="vp-badge-count">3</span>
+</button>
+<button class="vp-mobile-action" data-action="verify-account" type="button">
+<span class="vp-item-left"><i class="bi bi-shield-check"></i><span>Verify My Account</span></span>
+</button>
+<button class="vp-mobile-action" data-action="signout" type="button">
+<span class="vp-item-left"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></span>
+</button>
+</div>
+</div>
+</div>
+<main class="page-shell">
+<section class="section-pad bg-alt" style="padding-top:30px;padding-bottom:48px">
+<div class="container">
+<div class="row justify-content-between align-items-end section-head mb-4">
+<div class="col-lg-6" data-r="">
+<div class="chip">Find a Professional</div>
+<h2 class="mt-3">Browse Services and<br/><span class="hl">Book Top-Rated Pros</span></h2>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="col-lg-5" data-r="" style="transition-delay:.08s">
+<p style="color:var(--gray-600);line-height:1.8;margin-left:auto">
+          Search by service, filter by category and rating, and compare verified experts ready to take your next job.
+        </p>
+</div>
+</div>
+<div class="search-card" data-r="" style="margin-top:0">
+<div class="search-lbl">
+<i class="bi bi-search"></i> Find the right professional instantly
+      </div>
+<form class="search-row" id="proSearchForm">
+<div class="f-wrap" style="min-width:210px">
+<i class="bi bi-briefcase f-ico"></i>
+<input aria-label="Service needed" id="serviceInput" placeholder="What service do you need?" type="text"/>
+</div>
+<div class="f-wrap">
+<i class="bi bi-grid f-ico"></i>
+<select aria-label="Service category" id="categorySelect">
+<option value="">All Categories</option>
+<option>Plumbing</option><option>Electrical</option>
+<option>Cleaning</option><option>Aircon &amp; HVAC</option>
+<option>Carpentry</option><option>Painting</option>
+<option>Pest Control</option><option>Landscaping</option>
+</select>
+</div>
+<div class="f-wrap">
+<i class="bi bi-star f-ico"></i>
+<select aria-label="Minimum rating" id="ratingSelect">
+<option value="">Any Rating</option>
+<option>5 Stars Only</option><option>4+ Stars</option><option>3+ Stars</option>
+</select>
+</div>
+<div class="f-wrap">
+<i class="bi bi-calendar f-ico"></i>
+<select aria-label="Availability preference" id="availabilitySelect">
+<option value="">Availability</option>
+<option>Available Today</option><option>This Week</option><option>Flexible</option>
+</select>
+</div>
+<button class="s-btn" id="searchBtn" type="submit">
+<i class="bi bi-search"></i> Search Pros
+        </button>
+</form>
+<div aria-live="polite" class="search-feedback" id="searchFeedback"></div>
+<div aria-live="polite" class="results-meta" id="resultsMeta"></div>
+</div>
+</div>
+</section>
+<section class="section-pad bg-alt" id="services" style="padding-top:24px">
+<div class="container">
+<div class="row justify-content-between align-items-end section-head">
+<div class="col-lg-5" data-r="">
+<div class="chip">What We Offer</div>
+<h2 class="mt-3">Services for Every<br/><span class="hl">Home &amp; Business</span> Need</h2>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="col-lg-5" data-r="" style="transition-delay:.1s">
+<p style="color:var(--gray-600);line-height:1.8;margin-left:auto">
+          From urgent repairs to routine upkeep, our verified professionals deliver guaranteed quality, transparent pricing, and on-time service — every single time.
+        </p>
+</div>
+</div>
+<div class="row g-4" id="categories">
+<div class="col-sm-6 col-lg-3" data-r="">
+<div class="svc-card">
+<div class="svc-ico" style="background:#e0f2fe"><i class="bi bi-droplet-half" style="color:#0369a1"></i></div>
+<h5>Plumbing</h5>
+<p>Leak repairs, pipe installation, drain cleaning, water heater setup, and full plumbing renovations.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.06s">
+<div class="svc-card">
+<div class="svc-ico" style="background:#fefce8"><i class="bi bi-lightning-charge" style="color:#ca8a04"></i></div>
+<h5>Electrical</h5>
+<p>Wiring, panel upgrades, outlet installation, lighting design, and emergency electrical repairs by licensed pros.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.12s">
+<div class="svc-card">
+<div class="svc-ico" style="background:var(--teal-100)"><i class="bi bi-stars" style="color:var(--teal-700)"></i></div>
+<h5>Cleaning</h5>
+<p>Deep cleaning, move-in/out services, office sanitization, carpet cleaning, and recurring housekeeping.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.18s">
+<div class="svc-card">
+<div class="svc-ico" style="background:#ede9fe"><i class="bi bi-wind" style="color:#7c3aed"></i></div>
+<h5>Aircon &amp; HVAC</h5>
+<p>AC installation, preventive cleaning, refrigerant recharge, and comprehensive HVAC maintenance.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.04s">
+<div class="svc-card">
+<div class="svc-ico" style="background:#fef3c7"><i class="bi bi-tools" style="color:#b45309"></i></div>
+<h5>Carpentry</h5>
+<p>Furniture assembly, custom cabinets, door and window repairs, flooring, and woodwork craftsmanship.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.10s">
+<div class="svc-card">
+<div class="svc-ico" style="background:#fce7f3"><i class="bi bi-paint-bucket" style="color:#be185d"></i></div>
+<h5>Painting</h5>
+<p>Interior &amp; exterior painting, wallpaper removal, surface preparation, and decorative finishes.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.16s">
+<div class="svc-card">
+<div class="svc-ico" style="background:var(--green-100)"><i class="bi bi-tree" style="color:var(--accent)"></i></div>
+<h5>Landscaping</h5>
+<p>Lawn mowing, garden design, irrigation systems, tree trimming, and full outdoor beautification.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-r="" style="transition-delay:.22s">
+<div class="svc-card">
+<div class="svc-ico" style="background:#fee2e2"><i class="bi bi-shield-exclamation" style="color:#dc2626"></i></div>
+<h5>Pest Control</h5>
+<p>Termite treatment, cockroach and rodent extermination, fumigation, and preventive pest management.</p>
+<a class="svc-lnk" href="#featured-professionals">View Services <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-pad bg-white" id="featured-professionals">
+<div class="container">
+<div class="row justify-content-between align-items-end section-head">
+<div class="col-lg-6" data-r="">
+<div class="chip">Top Rated</div>
+<h2 class="mt-3">Meet Our Featured<br/><span class="hl">Professionals</span></h2>
+<div class="gradient-rule mt-3"></div>
+</div>
+<div class="col-auto" data-r="" style="transition-delay:.08s">
+<a class="btn-s" href="contact.html">Need Help Choosing?</a>
+</div>
+</div>
+<div class="pro-toolbar" data-r=""><div class="pro-toolbar-copy">Sort by rating, price, or name, then save your favorite professionals for later.</div><div class="sort-control"><label for="sortSelect">Sort by</label><select aria-label="Sort professionals" id="sortSelect"><option value="rating">Rating</option><option value="price">Price</option><option value="name">Name A-Z</option></select></div></div><div class="row g-4" id="professionalsGrid">
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="">
+<div class="pro-card" data-availability="Available Today" data-category="Plumbing" data-keywords="plumbing plumber pipe leak drain water heater repair marco reyes master plumber emergency" data-name="marco reyes" data-price="850" data-pro-id="marco-reyes" data-rating="4.9"><button aria-label="Favorite Marco Reyes" class="favorite-btn" data-pro-id="marco-reyes" data-pro-name="Marco Reyes" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,var(--teal-500),var(--teal-900))">MR</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Marco Reyes</div>
+<div class="pro-cat">Master Plumber</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">4.9</span></div>
+<div class="pro-cnt">312 verified reviews</div><div class="pro-price">Starts at ₱850</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.08s">
+<div class="pro-card" data-availability="This Week" data-category="Electrical" data-keywords="electrical electrician wiring outlet panel lighting luz torres licensed electrician urgent electrical" data-name="luz torres" data-price="900" data-pro-id="luz-torres" data-rating="4.8"><button aria-label="Favorite Luz Torres" class="favorite-btn" data-pro-id="luz-torres" data-pro-name="Luz Torres" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,var(--green-400),var(--green-600))">LT</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Luz Torres</div>
+<div class="pro-cat">Licensed Electrician</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">4.8</span></div>
+<div class="pro-cnt">278 verified reviews</div><div class="pro-price">Starts at ₱900</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.16s">
+<div class="pro-card" data-availability="Available Today" data-category="Cleaning" data-keywords="cleaning cleaner housekeeping deep cleaning sanitize sofa condo move out sofia aquino" data-name="sofia aquino" data-price="750" data-pro-id="sofia-aquino" data-rating="5.0"><button aria-label="Favorite Sofia Aquino" class="favorite-btn" data-pro-id="sofia-aquino" data-pro-name="Sofia Aquino" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#a78bfa,#4c1d95)">SA</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Sofia Aquino</div>
+<div class="pro-cat">Cleaning Expert</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">5.0</span></div>
+<div class="pro-cnt">194 verified reviews</div><div class="pro-price">Starts at ₱750</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.24s">
+<div class="pro-card" data-availability="Flexible" data-category="Aircon &amp; HVAC" data-keywords="aircon hvac ac cooling ventilation technician jose dela cruz maintenance repair" data-name="jose dela cruz" data-price="1200" data-pro-id="jose-dela-cruz" data-rating="4.7"><button aria-label="Favorite Jose Dela Cruz" class="favorite-btn" data-pro-id="jose-dela-cruz" data-pro-name="Jose Dela Cruz" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#38bdf8,#0369a1)">JD</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Jose Dela Cruz</div>
+<div class="pro-cat">HVAC Technician</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★☆</span><span class="pro-score">4.7</span></div>
+<div class="pro-cnt">221 verified reviews</div><div class="pro-price">Starts at ₱1,200</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.04s">
+<div class="pro-card" data-availability="This Week" data-category="Carpentry" data-keywords="carpentry carpenter cabinets woodwork door repair furniture assembly pedro navarro custom shelves" data-name="pedro navarro" data-price="950" data-pro-id="pedro-navarro" data-rating="4.8"><button aria-label="Favorite Pedro Navarro" class="favorite-btn" data-pro-id="pedro-navarro" data-pro-name="Pedro Navarro" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#f59e0b,#b45309)">PN</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Pedro Navarro</div>
+<div class="pro-cat">Carpentry Specialist</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">4.8</span></div>
+<div class="pro-cnt">167 verified reviews</div><div class="pro-price">Starts at ₱950</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.10s">
+<div class="pro-card" data-availability="Flexible" data-category="Painting" data-keywords="painting painter interior exterior wall repaint coating finish nina cruz decorative finish" data-name="nina cruz" data-price="1100" data-pro-id="nina-cruz" data-rating="4.9"><button aria-label="Favorite Nina Cruz" class="favorite-btn" data-pro-id="nina-cruz" data-pro-name="Nina Cruz" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#ec4899,#be185d)">NC</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Nina Cruz</div>
+<div class="pro-cat">Painting Contractor</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">4.9</span></div>
+<div class="pro-cnt">204 verified reviews</div><div class="pro-price">Starts at ₱1,100</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.16s">
+<div class="pro-card" data-availability="Available Today" data-category="Pest Control" data-keywords="pest control termite rodent fumigation extermination leo santos cockroach prevention" data-name="leo santos" data-price="980" data-pro-id="leo-santos" data-rating="4.7"><button aria-label="Favorite Leo Santos" class="favorite-btn" data-pro-id="leo-santos" data-pro-name="Leo Santos" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">LS</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Leo Santos</div>
+<div class="pro-cat">Pest Control Expert</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★☆</span><span class="pro-score">4.7</span></div>
+<div class="pro-cnt">149 verified reviews</div><div class="pro-price">Starts at ₱980</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+<div class="col-sm-6 col-lg-3" data-pro-col="" data-r="" style="transition-delay:.22s">
+<div class="pro-card" data-availability="This Week" data-category="Landscaping" data-keywords="landscaping lawn garden trimming irrigation outdoor design isabel dela pena landscaping" data-name="isabel dela peña" data-price="1300" data-pro-id="isabel-dela-pena" data-rating="4.8"><button aria-label="Favorite Isabel Dela Peña" class="favorite-btn" data-pro-id="isabel-dela-pena" data-pro-name="Isabel Dela Peña" type="button"><i class="bi bi-heart"></i></button>
+<div class="pro-av-shell">
+<div class="pro-av2" style="background:linear-gradient(135deg,#22c55e,#15803d)">ID</div>
+<div class="pro-verified-dot"><i class="bi bi-check"></i></div>
+</div>
+<div class="v-badge mb-2"><i class="bi bi-patch-check-fill"></i> Verified Pro</div>
+<div class="pro-name">Isabel Dela Peña</div>
+<div class="pro-cat">Landscape Designer</div>
+<div class="pro-rate"><span class="stars" style="font-size:.82rem">★★★★★</span><span class="pro-score">4.8</span></div>
+<div class="pro-cnt">186 verified reviews</div><div class="pro-price">Starts at ₱1,300</div>
+<a class="btn-p sm full" href="contact.html"><i class="bi bi-calendar-check"></i> Book Now</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-4 col-md-6">
+<a class="ft-brand-unit" href="index.html">
+<span class="ft-brand-name">VerifiedPro</span>
+</a>
+<p class="ft-tag">Connecting customers with verified and trusted local professionals across the Philippines. Quality service, guaranteed every time.</p>
+<div class="ft-social">
+<a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+<a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+<a href="#" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+<a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+<a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Navigate</div>
+<a class="ft-lnk" href="index.html">Home</a>
+<a class="ft-lnk" href="professionals.html">Professionals</a>
+<a class="ft-lnk" href="about.html">About</a>
+<a class="ft-lnk" href="contact.html">Contact</a>
+</div>
+<div class="col-lg-2 col-md-3 col-6">
+<div class="ft-col-h">Account</div>
+<a class="ft-lnk" href="profile.html">My Profile</a>
+<a class="ft-lnk" href="settings.html">Settings</a>
+<a class="ft-lnk" href="login.html">Log In</a>
+<a class="ft-lnk" data-action="signout" href="#">Sign Out</a>
+</div>
+<div class="col-lg-4 col-md-6">
+<div class="ft-col-h">Contact Us</div>
+<div class="ft-ci"><i class="bi bi-geo-alt-fill"></i><span>3F VerifiedPro Building, Katapatan Homes, Cabuyao City, Laguna, Philippines</span></div>
+<div class="ft-ci"><i class="bi bi-telephone-fill"></i><span>(02) 8123-4567 · 0917-VERIFIED</span></div>
+<div class="ft-ci"><i class="bi bi-envelope-fill"></i><span>hello@verifiedpro.ph</span></div>
+<div class="ft-ci"><i class="bi bi-clock-fill"></i><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></div>
+</div>
+</div>
+<div class="ft-bottom">
+<span>© 2025 VerifiedPro. All rights reserved.</span>
+<div class="ft-bottom-r">
+<a href="#" data-policy="privacy">Privacy Policy</a>
+<a href="#" data-policy="terms">Terms of Service</a>
+<a href="#" data-policy="cookies">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div>
+<button aria-label="Scroll back to top" class="scroll-top" id="scrollTopBtn" type="button">
+<i class="bi bi-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>(function () {
+  const form = document.getElementById('proSearchForm');
+  const serviceInput = document.getElementById('serviceInput');
+  const categorySelect = document.getElementById('categorySelect');
+  const ratingSelect = document.getElementById('ratingSelect');
+  const availabilitySelect = document.getElementById('availabilitySelect');
+  const sortSelect = document.getElementById('sortSelect');
+  const searchFeedback = document.getElementById('searchFeedback');
+  const resultsMeta = document.getElementById('resultsMeta');
+  const grid = document.getElementById('professionalsGrid');
+  const cards = Array.from(document.querySelectorAll('[data-pro-col]'));
+  const favoritesKey = 'vp_favorite_professionals';
+  const favoriteButtons = Array.from(document.querySelectorAll('.favorite-btn'));
+
+  function getFavorites() {
+    try {
+      return JSON.parse(localStorage.getItem(favoritesKey) || '[]');
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveFavorites(list) {
+    localStorage.setItem(favoritesKey, JSON.stringify(list));
+  }
+
+  function refreshFavoriteButtons() {
+    const favorites = new Set(getFavorites());
+    favoriteButtons.forEach(button => {
+      const active = favorites.has(button.dataset.proId);
+      button.classList.toggle('is-active', active);
+      const icon = button.querySelector('i');
+      if (icon) icon.className = 'bi ' + (active ? 'bi-heart-fill' : 'bi-heart');
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  favoriteButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      const favorites = getFavorites();
+      const index = favorites.indexOf(button.dataset.proId);
+      const isAdding = index === -1;
+      if (isAdding) favorites.push(button.dataset.proId);
+      else favorites.splice(index, 1);
+      saveFavorites(favorites);
+      refreshFavoriteButtons();
+      if (window.VerifiedPro) {
+        window.VerifiedPro.showToast(
+          (isAdding ? 'Saved ' : 'Removed ') + button.dataset.proName + (isAdding ? ' to favorites.' : ' from favorites.'),
+          isAdding ? 'success' : ''
+        );
+      }
+    });
+  });
+
+  function clearValidation() {
+    if (!searchFeedback) return;
+    searchFeedback.textContent = '';
+  }
+
+  function sortCards(mode) {
+    const activeMode = mode || 'rating';
+    cards.sort((a, b) => {
+      const cardA = a.querySelector('.pro-card');
+      const cardB = b.querySelector('.pro-card');
+      if (!cardA || !cardB) return 0;
+      if (activeMode === 'price') {
+        return Number(cardA.dataset.price || 0) - Number(cardB.dataset.price || 0);
+      }
+      if (activeMode === 'name') {
+        return (cardA.dataset.name || '').localeCompare(cardB.dataset.name || '');
+      }
+      return Number(cardB.dataset.rating || 0) - Number(cardA.dataset.rating || 0);
+    });
+    cards.forEach(card => grid.appendChild(card));
+  }
+
+  function updateUrl() {
+    const params = new URLSearchParams();
+    if (serviceInput && serviceInput.value.trim()) params.set('service', serviceInput.value.trim());
+    if (categorySelect && categorySelect.value) params.set('category', categorySelect.value);
+    if (ratingSelect && ratingSelect.value) params.set('rating', ratingSelect.value);
+    if (availabilitySelect && availabilitySelect.value) params.set('availability', availabilitySelect.value);
+    if (sortSelect && sortSelect.value && sortSelect.value !== 'rating') params.set('sort', sortSelect.value);
+    const next = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+    window.history.replaceState({}, '', next);
+  }
+
+  function applyFilters(shouldToast) {
+    const service = (serviceInput && serviceInput.value.trim().toLowerCase()) || '';
+    const category = (categorySelect && categorySelect.value.trim().toLowerCase()) || '';
+    const rating = ratingSelect && ratingSelect.value
+      ? (ratingSelect.value === '5 Stars Only' ? 5 : ratingSelect.value === '4+ Stars' ? 4 : 3)
+      : 0;
+    const availability = (availabilitySelect && availabilitySelect.value.trim().toLowerCase()) || '';
+
+    let visible = 0;
+    cards.forEach(col => {
+      const card = col.querySelector('.pro-card');
+      if (!card) return;
+      const matchesService = !service || (card.dataset.keywords || '').toLowerCase().includes(service);
+      const matchesCategory = !category || (card.dataset.category || '').toLowerCase() === category;
+      const matchesRating = !rating || Number(card.dataset.rating || 0) >= rating;
+      const matchesAvailability = !availability || (card.dataset.availability || '').toLowerCase() === availability;
+      const show = matchesService && matchesCategory && matchesRating && matchesAvailability;
+      col.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    sortCards(sortSelect ? sortSelect.value : 'rating');
+    updateUrl();
+
+    if (resultsMeta) {
+      const sortLabel = sortSelect ? sortSelect.options[sortSelect.selectedIndex].text : 'Rating';
+      resultsMeta.textContent = visible
+        ? `Showing ${visible} professional${visible > 1 ? 's' : ''}. Sorted by ${sortLabel}.`
+        : 'No exact matches found. Try a broader keyword or remove one of the filters.';
+    }
+
+    if (shouldToast && window.VerifiedPro) {
+      window.VerifiedPro.showToast(
+        visible ? `Found ${visible} matching professional${visible > 1 ? 's' : ''}.` : 'No exact matches found. Try broader filters.',
+        visible ? 'success' : 'error'
+      );
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      applyFilters(true);
+    });
+  }
+
+  [serviceInput, categorySelect, ratingSelect, availabilitySelect].forEach(field => {
+    if (!field) return;
+    field.addEventListener('input', clearValidation);
+    field.addEventListener('change', clearValidation);
+  });
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function () {
+      applyFilters(false);
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (serviceInput && params.get('service')) serviceInput.value = params.get('service');
+  if (categorySelect && params.get('category')) categorySelect.value = params.get('category');
+  if (ratingSelect && params.get('rating')) ratingSelect.value = params.get('rating');
+  if (availabilitySelect && params.get('availability')) availabilitySelect.value = params.get('availability');
+  if (sortSelect && params.get('sort')) sortSelect.value = params.get('sort');
+
+  refreshFavoriteButtons();
+  applyFilters(false);
+})();</script>
+</body>
+</html>
